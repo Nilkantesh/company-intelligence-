@@ -1,0 +1,198 @@
+
+/* EQUITYVEDH - Company Intelligence Dashboard */
+
+.company-intelligence {
+    padding: 24px;
+    color: #e8edf5;
+    background: #101827;
+    border-radius: 12px;
+}
+
+.ci-header {
+    margin-bottom: 24px;
+}
+
+.ci-header h2 {
+    font-size: 26px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.ci-subtitle {
+    color: #9ba9bd;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.ci-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.ci-stat {
+    background: #172235;
+    border: 1px solid #28384e;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.ci-stat span {
+    display: block;
+    color: #9ba9bd;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.ci-stat strong {
+    display: block;
+    color: #ffffff;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.ci-stat .ci-date {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ci-notice {
+    padding: 14px 16px;
+    margin: 20px 0;
+    background: #1d2b40;
+    border-left: 3px solid #55aaff;
+    border-radius: 6px;
+    color: #bdcbe0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ci-filters {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) minmax(180px, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.ci-filters input,
+.ci-filters select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    background: #172235;
+    color: #ffffff;
+    outline: none;
+}
+
+.ci-filters input:focus,
+.ci-filters select:focus {
+    border-color: #55aaff;
+}
+
+.ci-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #28384e;
+    border-radius: 10px;
+}
+
+.ci-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: #172235;
+}
+
+.ci-table th {
+    padding: 14px;
+    background: #202f45;
+    color: #a9c7e8;
+    text-align: left;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ci-table td {
+    padding: 14px;
+    border-top: 1px solid #28384e;
+    color: #d6deea;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ci-table tr:hover td {
+    background: #1d2b40;
+}
+
+.ci-table a {
+    color: #67b7ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.ci-table a:hover {
+    text-decoration: underline;
+}
+
+.ci-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #26374d;
+    color: #b9d5f5;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.ci-status.records_available {
+    background: #153d35;
+    color: #7ee0bb;
+}
+
+.ci-status.checked_no_records {
+    background: #49391e;
+    color: #f2ca78;
+}
+
+.ci-status.error {
+    background: #4b252b;
+    color: #ff9da7;
+}
+
+.ci-status.pending {
+    background: #303746;
+    color: #c1c9d5;
+}
+
+.ci-table small {
+    display: block;
+    margin-top: 6px;
+    color: #ff9da7;
+    max-width: 180px;
+    overflow-wrap: anywhere;
+}
+
+.ci-empty {
+    padding: 30px;
+    text-align: center;
+    color: #9ba9bd;
+    border: 1px dashed #40516a;
+    border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+    .company-intelligence {
+        padding: 14px;
+    }
+
+    .ci-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .ci-header h2 {
+        font-size: 21px;
+    }
+}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Market Dashboard | EQUITYVEDH{% endblock %}{% block content %}
+<div class="page-head"><div><div class="eyebrow">INDIAN EQUITY RESEARCH</div><h1>Market Dashboard</h1><p class="muted">A source-first view of companies, financial performance and business developments.</p></div><a class="button" href="/search">Explore companies</a></div>
+<div class="grid three">{% for i in indices %}<section class="panel"><div class="muted">{{i.name}}</div><h3>{{i.value}}</h3><span class="pill amber">Provider not connected</span></section>{% endfor %}</div>
+<div class="notice"><b>Data status:</b> Live market feeds are not connected in this starter build. Sample records are labelled and must not be treated as real market data.</div>
+<div class="section-head"><h2>Company universe</h2><a href="/search">Search all →</a></div><div class="grid two">{% for c in companies %}<a class="panel company-card" href="/company/{{c.id}}"><div><h3>{{c.name}}</h3><span class="muted">{{c.symbol}} · {{c.sector}}</span></div><span class="arrow">↗</span></a>{% endfor %}</div>
+<div class="section-head"><h2>Latest intelligence</h2><a href="/intelligence">View feed →</a></div>
+{% for a in announcements %}<article class="panel feed"><div class="feed-top"><span class="pill">{{a.category}}</span><span class="muted">{{a.published_at}}</span></div><h3>{{a.company_name}} — {{a.headline}}</h3><p class="muted">{{a.summary}}</p><span class="status">{{a.verification_status}}</span></article>{% endfor %}
+{% endblock %}

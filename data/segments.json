@@ -1,0 +1,6 @@
+[
+  {"symbol": "EXAMPLE", "segments": [
+     {"segment": "Segment A", "description": "what it does", "revenue_pct": 40, "stage": "existing", "emoji": "🧠", "fiscal_year": "FY26", "source_url": "annual report link"},
+     {"segment": "Segment B", "description": "what it does", "revenue_pct": 20, "stage": "emerging", "emoji": "⚙️"}],
+   "drivers": ["Driver 1", "Driver 2", "Driver 3", "Driver 4"]}
+]

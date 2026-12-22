@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}Company Intelligence | EQUITYVEDH{% endblock %}
+
+{% block content %}
+<div class="company-intelligence">
+
+    <div class="ci-header">
+        <div>
+            <h2>Company Intelligence</h2>
+            <p class="ci-subtitle">
+                NSE company monitoring and announcement records
+            </p>
+        </div>
+    </div>
+
+    <!-- Monitoring overview -->
+    <div class="ci-stats">
+        <div class="ci-stat">
+            <span>Monitored Companies</span>
+            <strong>{{ stats.monitored_companies or 0 }}</strong>
+        </div>
+
+        <div class="ci-stat">
+            <span>Stored Announcements</span>
+            <strong>{{ total_announcements }}</strong>
+        </div>
+
+        <div class="ci-stat">
+            <span>Companies With Records</span>
+            <strong>
+                {{ status_rows | selectattr('status', 'equalto', 'records_available') | map(attribute='total') | sum }}
+            </strong>
+        </div>
+
+        <div class="ci-stat">
+            <span>Latest Successful NSE Check</span>
+            <strong class="ci-date">
+                {{ stats.latest_successful_check or 'Not available' }}
+            </strong>
+        </div>
+    </div>
+
+    <p class="ci-notice">
+        <strong>Data note:</strong>
+        "Records available" means at least one announcement is stored for
+        that company. It does not mean a new announcement was published today.
+        The source currently used is NSE India RSS.
+    </p>
+
+    <!-- Search and filter -->
+    <div class="ci-filters">
+        <input
+            type="text"
+            id="ciSearch"
+            placeholder="Search company name or symbol..."
+        >
+
+        <select id="ciStatus">
+            <option value="">All statuses</option>
+            <option value="records_available">Records available</option>
+            <option value="checked_no_records">No stored records</option>
+            <option value="error">Error</option>
+            <option value="pending">Pending</option>
+        </select>
+    </div>
+
+    <!-- Company monitoring table -->
+    <div class="ci-table-wrapper">
+        <table class="ci-table">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Symbol</th>
+                    <th>Announcements</th>
+                    <th>Latest Announcement</th>
+                    <th>Last Checked</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody id="ciCompanyRows">
+                {% for company in companies %}
+                <tr
+                    data-search="{{ (company.name ~ ' ' ~ company.symbol) | lower }}"
+                    data-status="{{ company.status }}"
+                >
+                    <td>{{ company.name }}</td>
+                    <td>{{ company.symbol }}</td>
+                    <td>{{ company.announcement_count or 0 }}</td>
+                    <td>{{ company.latest_announcement_at or 'Not available' }}</td>
+                    <td>{{ company.last_checked_at or 'Not checked' }}</td>
+                    <td>
+                        <span class="ci-status {{ company.status }}">
+                            {{ company.status | replace('_', ' ') | title }}
+                        </span>
+                        {% if company.error_message %}
+                            <small>{{ company.error_message }}</small>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{{ url_for('company', company_id=company.id) }}">
+                            View records
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No monitored companies found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p id="ciNoResults" class="ci-empty" hidden>
+        No companies match your search.
+    </p>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const search = document.getElementById("ciSearch");
+    const status = document.getElementById("ciStatus");
+    const rows = document.querySelectorAll("#ciCompanyRows tr[data-search]");
+    const noResults = document.getElementById("ciNoResults");
+
+    function filterCompanies() {
+        const query = search.value.toLowerCase().trim();
+        const selectedStatus = status.value;
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+            const matchesSearch = row.dataset.search.includes(query);
+            const matchesStatus =
+                !selectedStatus || row.dataset.status === selectedStatus;
+
+            const visible = matchesSearch && matchesStatus;
+            row.hidden = !visible;
+
+            if (visible) visibleCount++;
+        });
+
+        noResults.hidden = visibleCount !== 0;
+    }
+
+    search.addEventListener("input", filterCompanies);
+    status.addEventListener("change", filterCompanies);
+});
+</script>
+{% endblock %}

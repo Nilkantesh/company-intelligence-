@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="company-intelligence">
+
+    <div class="ci-header">
+        <div>
+            <h2>Company Intelligence</h2>
+            <p class="ci-subtitle">
+                Company announcements and corporate disclosures
+            </p>
+        </div>
+    </div>
+
+    <div class="ci-filters">
+        <input
+            type="text"
+            id="ciSearch"
+            placeholder="Search company or announcement..."
+        >
+
+        <select id="ciCategory">
+            <option value="">All Categories</option>
+            <option value="orders">Orders & Contracts</option>
+            <option value="financial">Financial Developments</option>
+            <option value="expansion">Expansion</option>
+            <option value="corporate">Corporate Developments</option>
+        </select>
+    </div>
+
+    <div id="announcement-list">
+        <div class="ci-empty">
+            No verified announcements loaded yet.
+        </div>
+    </div>
+
+</div>
+{% endblock %}
